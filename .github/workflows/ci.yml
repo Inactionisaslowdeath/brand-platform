@@ -107,6 +107,8 @@ jobs:
         run: node --test tests/factory/metrics.test.mjs
       - name: The merged-work sample picks pull requests from main's history and prints the checklist (G-072)
         run: node --test tests/factory/sample.test.mjs
+      - name: The factory watch page is local, read-only and shows no tool result (G-073)
+        run: node --test tests/factory/watch.test.mjs
 
       # On a pull request into main it runs only if a file it reads changed since main, which a push ran in full; a
       # pull request into another branch, a push to main, a merge queue and a dispatch run it all
