@@ -1191,6 +1191,7 @@ tasks:
   - T0-152
   - T0-153
   - T0-154
+  - T0-155
   - T0-080
   - T0-041
   - T0-042
@@ -3470,6 +3471,18 @@ tasks:
   requirements:
   - factory/DECISIONS.md
   - docs/process/ENGINEERING_WORKFLOW.md
+- id: T0-155
+  kind: task
+  stage: '0'
+  title: A local read-only page that shows the factory's runs live
+  status: planned
+  depends:
+  - T0-153
+  description: 'Founder decision, 2026-12-19. The factory runs headless, so the founder cannot see what a run is doing or that it waits for them; a founder gate can wait for hours unnoticed. `pnpm factory:watch` serves a page on 127.0.0.1 only, from the run records, the agents'' Claude Code session files and GitHub, and changes nothing: it lists each run with its stage, state, cost and time; shows a run''s stages with each return and its reason, a live feed of the agent''s tool calls and messages (never file contents or command output), the gate results and the pull request''s checks and merge-queue state; lists what waits for the founder with the command to answer it; and shows the metrics of `pnpm factory:metrics`. When a run starts waiting for the founder it sends one desktop notification. Answering a gate stays in the terminal (factory/DECISIONS.md, FD-001). Its look takes its design tokens (colour, type scale, spacing, borders) from the founder''s reference design, with no fonts, images or code copied.'
+  acceptance: 'The server listens on 127.0.0.1, answers GET only and refuses a Host header that is not 127.0.0.1 or localhost at its port; a run''s view gives its state (running, waiting, done, stopped, interrupted), current stage, steps with outcome and reason, cost including a launch waiting at a gate, and whether the founder is needed with the command to answer; the feed lists tool calls with a one-line summary of their input and assistant messages, from the session files of the run''s worktree written since the run started, and never tool results; a run that starts waiting for the founder notifies once, and the same wait does not notify again; each case has a test'
+  verification: '`node --test tests/factory/watch.test.mjs` exits 0; human: the founder runs `pnpm factory:watch` and sees the current runs'
+  requirements:
+  - factory/DECISIONS.md
 - id: TA-034
   kind: task
   stage: 'A'

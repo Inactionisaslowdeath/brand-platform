@@ -29,7 +29,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const REPO = 'Brand-Plat/brand-platform';
 const STAGE_TIMEOUT_MS = 60 * 60 * 1000;
 
-export { run, shell };
+export { run, shell, REPO };
 
 const sys = {
   run,
@@ -685,7 +685,10 @@ export function pendingSummary(taskId, state, scores = [], lock = undefined) {
   // the founder can open the builder's session and take over, but never while the run itself is using it (T0-151)
   const session = lock?.live || status === 'done' ? undefined : steps.findLast((s) => s.session?.id)?.session.id;
   const takeOver = session ? `; builder session ${session} (to take over, in the task's worktree: claude --resume ${session})` : '';
-  return { taskId, done: status === 'done', line: `${taskId}: ${status}${next}; cost $${cost.toFixed(2)}${grades ? `; grades: ${grades}` : ''}${takeOver}` };
+  // phase and command are the same facts for the watch page (T0-155): the state in one word, the command bare
+  const phase = lock?.live ? 'running' : status === 'done' ? 'done' : status.startsWith('waiting') ? 'waiting' : status.startsWith('stopped') ? 'stopped' : 'interrupted';
+  const command = /^ \((?:[^:]*: )?(.*)\)$/.exec(next)?.[1] ?? '';
+  return { taskId, done: status === 'done', phase, status, command, session, line: `${taskId}: ${status}${next}; cost $${cost.toFixed(2)}${grades ? `; grades: ${grades}` : ''}${takeOver}` };
 }
 
 function commandPending() {

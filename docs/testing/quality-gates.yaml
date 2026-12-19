@@ -780,3 +780,14 @@ gates:
     ci_job: workspace-gate
     proof: tests/factory/sample.test.mjs (a real git repository with squash merges inside and outside the window and a commit with no pull request number)
     source: factory/DECISIONS.md
+  - id: G-073
+    gate: Factory watch page - pnpm factory:watch listens on 127.0.0.1, answers GET only and refuses any other Host; a run's view gives its state, stage, steps, cost with a launch waiting at a gate, and whether the founder is needed with the command; the feed lists tool calls and messages, never tool results; a founder wait notifies once
+    tool: tests/factory/watch.test.mjs
+    command: node --test tests/factory/watch.test.mjs
+    when: [pr]
+    blocking: "yes"
+    owner: T0-155
+    status: exists
+    ci_job: workspace-gate
+    proof: tests/factory/watch.test.mjs (run records shaped like .factory/runs/T0-027, a session file with a tool result that must not appear, and a real server asked with a foreign Host and with POST, PUT and DELETE)
+    source: factory/DECISIONS.md

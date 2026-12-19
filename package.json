@@ -27,7 +27,8 @@
     "factory:validate": "node tools/factory/validate.mjs",
     "factory:mutate": "node tools/factory/mutate.mjs",
     "factory:metrics": "node tools/factory/metrics.mjs",
-    "factory:sample": "node tools/factory/sample.mjs"
+    "factory:sample": "node tools/factory/sample.mjs",
+    "factory:watch": "node tools/factory/watch.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

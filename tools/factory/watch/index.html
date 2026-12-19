@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory watch</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__inner">
+    <div class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__word">Factory</span><span class="brand__sub" id="repo"></span></div>
+    <p class="live" id="live" role="status"><span class="live__dot" aria-hidden="true"></span><span id="live-text">Connecting…</span></p>
+  </div>
+  <nav class="tabs" aria-label="Views">
+    <button type="button" class="tabs__tab" data-view="runs" aria-current="page">Runs</button>
+    <button type="button" class="tabs__tab" data-view="metrics">Metrics</button>
+    <button type="button" class="tabs__tab" data-view="history">History</button>
+  </nav>
+</header>
+
+<main id="main" class="page">
+  <section class="waiting" id="waiting" aria-labelledby="waiting-title" aria-live="polite" hidden>
+    <h2 class="eyebrow" id="waiting-title">Waiting for you</h2>
+    <div id="waiting-list"></div>
+  </section>
+
+  <section class="view" data-view="runs" aria-labelledby="runs-title">
+    <div class="section-head">
+      <h1 class="display" id="runs-title">Runs</h1>
+      <p class="muted">Read-only. Answer gates in the terminal; each card names the command.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="no-runs" hidden>No run in progress. Start one with <code>pnpm factory run &lt;task&gt;</code>.</p>
+
+    <article class="detail" id="detail" hidden aria-labelledby="detail-title">
+      <header class="detail__head">
+        <div>
+          <p class="eyebrow" id="detail-eyebrow"></p>
+          <h2 class="h2" id="detail-title"></h2>
+        </div>
+        <dl class="facts" id="detail-facts"></dl>
+      </header>
+
+      <ol class="stages" id="stages" aria-label="Stages"></ol>
+
+      <div class="detail__grid">
+        <section class="panel panel--feed" aria-labelledby="feed-title">
+          <div class="panel__head">
+            <h3 class="h3" id="feed-title">Live feed</h3>
+            <label class="toggle"><input type="checkbox" id="follow" checked> Follow newest</label>
+          </div>
+          <p class="muted small" id="feed-sessions"></p>
+          <ol class="feed" id="feed" aria-live="off"></ol>
+        </section>
+
+        <div class="stack">
+          <section class="panel" aria-labelledby="steps-title">
+            <h3 class="h3" id="steps-title">Steps</h3>
+            <ol class="steps" id="steps"></ol>
+          </section>
+          <section class="panel" aria-labelledby="pr-title">
+            <h3 class="h3" id="pr-title">Pull request</h3>
+            <div id="pr"></div>
+          </section>
+          <section class="panel" aria-labelledby="gates-title">
+            <h3 class="h3" id="gates-title">Gates</h3>
+            <div id="gates"></div>
+          </section>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="view" data-view="metrics" aria-labelledby="metrics-title" hidden>
+    <div class="section-head">
+      <h1 class="display" id="metrics-title">Metrics</h1>
+      <p class="muted">Every run in the records, as <code>pnpm factory:metrics</code> counts them.</p>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="view" data-view="history" aria-labelledby="history-title" hidden>
+    <div class="section-head">
+      <h1 class="display" id="history-title">History</h1>
+      <p class="muted">Earlier runs, newest first.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th scope="col">Task</th><th scope="col">Run</th><th scope="col">Ended at</th><th scope="col">Last step</th><th scope="col" class="num">Returns</th><th scope="col" class="num">Agent time</th><th scope="col" class="num">Cost</th><th scope="col">Merged</th></tr></thead>
+        <tbody id="history-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
