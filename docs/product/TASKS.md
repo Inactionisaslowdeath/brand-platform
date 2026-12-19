@@ -31,7 +31,7 @@ Rules: vertical slices over layers; acceptance tests first; every commit names i
 | T0-024 | task | `packages/telemetry` | planned | T0-010, T0-027 | docs/architecture/OBSERVABILITY.md#logging-rules, docs/security/SECURITY_COMPLIANCE.md#6-logging-analytics-error-reports |
 | T0-025 | task | Security-testing pipeline (ADR-0043) | planned | T0-012, T0-068, T0-073, T0-027 | — |
 | T0-026 | task | Gate catalogue in CI: run `python3 -I tools/check_gates.py` as a pull-request gate | planned | — | — |
-| T0-027 | task | Test stack (ADR-0032) | planned | T0-010 | — |
+| T0-027 | task | Test stack (ADR-0032) | done | T0-010 | — |
 | T0-028 | task | Provider mock framework and SMS mock | planned | T0-014, T0-030, T0-027 | docs/architecture/ENVIRONMENTS.md#6-local-provider-mocks-t0-028 |
 | T0-029 | task | Environment definitions as code | planned | T0-015, T0-013, S-002, T0-068, T0-027 | docs/architecture/ENVIRONMENTS.md#2-runtime-configuration, docs/architecture/ENVIRONMENTS.md#3-secrets-in-openbao-decided-adr-0008-proposed-path-layout, docs/architecture/ENVIRONMENTS.md#4-seed-data, docs/architecture/ENVIRONMENTS.md#5-promotion-pull-request-to-production |
 | T0-030 | task | `apps/server` NestJS + Fastify bootstrap with HTTP and worker entrypoints | planned | S-001, T0-011, T0-015, T0-021, T0-022, T0-024, T0-027 | docs/architecture/ARCHITECTURE.md#modules-names-are-final-tags-show-first-stage, docs/architecture/ARCHITECTURE.md#seams-interfaces-that-must-exist-from-the-stage-shown |
@@ -54,7 +54,7 @@ Rules: vertical slices over layers; acceptance tests first; every commit names i
 | T0-047 | task | Delivery adapter stub and delivery code | planned | T0-044, T0-027 | DEL-001..002 |
 | T0-048 | task | Refund path with approval and ledger reversal and credit note | planned | T0-045, T0-046, T0-035, T0-072, T0-027, T0-089, T0-090 | PAY-007, LED-003 (refund posting), FIS-004 (credit note) |
 | T0-049 | task | Wire storefront screens of this slice to the real API; fill missing states | planned | T0-001, T0-069, T0-027, T0-080, T0-042, T0-043 | docs/STAGES.md#stage-definitions, CAT-002, CAT-015, CHK-001..004 |
-| T0-050 | task | End-to-end test, failure-injection run, restore drill, deploy and rollback proven | planned | T0-094, T0-095, T0-096, T0-097, T0-098, T0-099, T0-100, T0-101, T0-102, T0-103, T0-104, T0-105, T0-106, T0-107, T0-108, T0-109, T0-110, T0-111, T0-112, T0-113, T0-114, T0-115, T0-116, T0-117, T0-118, T0-119, T0-120, T0-121, T0-122, T0-123, T0-124, T0-125, T0-126, T0-127, T0-128, T0-129, T0-130, T0-131, T0-132, T0-133, T0-134, T0-135, T0-136, T0-137, T0-138, T0-139, T0-140, T0-141, T0-142, T0-143, T0-144, T0-145, T0-146, T0-147, T0-149, T0-150, T0-151, T0-152, T0-153, T0-154, T0-080, T0-041, T0-042, T0-043, T0-044, T0-045, T0-046, T0-047, T0-048, T0-049, T0-012, T0-014, T0-027, T0-148, T0-029, T0-034, T0-019, T0-025, T0-068, T0-069, T0-075, T0-077, T0-079, T0-002, T0-003, T0-004, T0-036, T0-051, S-004, S-007, S-009, T0-016, T0-018, T0-026, T0-038, T0-056, T0-058, T0-060, T0-061, T0-074, T0-076, T0-085, T0-087, T0-088, T0-092, T0-093 | docs/STAGES.md#stage-definitions, docs/architecture/FAILURE_MATRIX.md, docs/architecture/RELIABILITY_AND_DR.md#drills |
+| T0-050 | task | End-to-end test, failure-injection run, restore drill, deploy and rollback proven | planned | T0-094, T0-095, T0-096, T0-097, T0-098, T0-099, T0-100, T0-101, T0-102, T0-103, T0-104, T0-105, T0-106, T0-107, T0-108, T0-109, T0-110, T0-111, T0-112, T0-113, T0-114, T0-115, T0-116, T0-117, T0-118, T0-119, T0-120, T0-121, T0-122, T0-123, T0-124, T0-125, T0-126, T0-127, T0-128, T0-129, T0-130, T0-131, T0-132, T0-133, T0-134, T0-135, T0-136, T0-137, T0-138, T0-139, T0-140, T0-141, T0-142, T0-143, T0-144, T0-145, T0-146, T0-147, T0-149, T0-150, T0-151, T0-152, T0-153, T0-154, T0-156, T0-157, T0-158, T0-159, T0-160, T0-161, T0-080, T0-041, T0-042, T0-043, T0-044, T0-045, T0-046, T0-047, T0-048, T0-049, T0-012, T0-014, T0-027, T0-148, T0-029, T0-034, T0-019, T0-025, T0-068, T0-069, T0-075, T0-077, T0-079, T0-002, T0-003, T0-004, T0-036, T0-051, S-004, S-007, S-009, T0-016, T0-018, T0-026, T0-038, T0-056, T0-058, T0-060, T0-061, T0-074, T0-076, T0-085, T0-087, T0-088, T0-092, T0-093 | docs/STAGES.md#stage-definitions, docs/architecture/FAILURE_MATRIX.md, docs/architecture/RELIABILITY_AND_DR.md#drills |
 | T0-051 | task | Threat-model review and ASVS checklist (ADR-0043) | planned | T0-025 | — |
 | T0-052 | task | Documentation governance housekeeping (old prototype) | retired | T0-003, T0-018 | — |
 | T0-053 | task | Newsletter sign-up for more than one instance | retired | T0-023, T0-025 | — |
@@ -159,7 +159,13 @@ Rules: vertical slices over layers; acceptance tests first; every commit names i
 | T0-152 | task | Check the pull request title at plan and the pull request job in verify | done | T0-095, T0-149 | factory/DECISIONS.md |
 | T0-153 | task | Report cost per merged pull request, tokens and run time | done | T0-141 | factory/DECISIONS.md |
 | T0-154 | task | Move to the Brand-Plat organization and merge through the merge queue | done | T0-095, T0-149 | factory/DECISIONS.md, docs/process/ENGINEERING_WORKFLOW.md |
-| S-001 | spike | Server stack, two arms: NestJS with Fastify against plain Fastify, each with Zod v4 → OpenAPI 3.1 → client | planned | T0-070 | — |
+| T0-156 | task | Hooks find the repository's Python and clear the variables git passes them | planned | T0-027 | docs/testing/TEST_INFRASTRUCTURE.md |
+| T0-157 | task | A plan revision the founder asks for does not count against loopLimit | planned | T0-151 | factory/DECISIONS.md |
+| T0-158 | task | Agents do not inherit git configuration or repository variables | planned | T0-027 | factory/DECISIONS.md |
+| T0-159 | task | Coverage floors hold for each file and reach strict-zone files outside src | planned | T0-027 | docs/adr/0032-test-strategy-vitest-playwright-maestro-fast-check-stryker.md |
+| T0-160 | task | Test stack review follow-ups | planned | T0-027 | docs/testing/test-quality-rules.md |
+| T0-161 | task | Follow-ups of ADR-0051 and ADR-0052 from the T0-070 reviews | planned | — | docs/adr/README.md |
+| S-001 | spike | Server stack spike, NestJS on Fastify against plain Fastify | planned | T0-070 | — |
 | S-002 | spike | Telecloud | planned | — | — |
 | S-003 | spike | Chapa sandbox | planned | — | — |
 | S-004 | spike | Maps pilot | planned | X-012 | — |

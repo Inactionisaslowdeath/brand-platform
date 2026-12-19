@@ -150,7 +150,7 @@ tasks:
   - T0-012
   - T0-027
   description: 'Import the new storefront, built outside this repository, into `apps/storefront` in three ordered pull requests, each squash-merged and each with its own green checks, none mixed with feature work: (1) copy it in with no content change, after it passes the public-repository content check (no third-party images or brand names, no secrets, no personal data, licences checked), build green; (2) move its formatting and linting to Biome (ADR-0031), check that Biome''s React, accessibility and Next.js rule groups cover the hook and accessibility rules its previous linter enforced and enable any that are missing, and apply formatting only; (3) rename files and folders to the naming conventions with `git mv` and an import-rewriting codemod, component names unchanged. A follow-up pull request lists the squash commits of (2) and (3) in `.git-blame-ignore-revs`'
-  acceptance: Typecheck, lint, tests and the storefront build pass after each pull request; `node tools/lint-names.mjs` passes on `apps/storefront`; no formatter or linter other than Biome remains, and every hook and accessibility rule the previous linter enforced has a Biome rule turned on; the content check is recorded in docs/testing/VERIFICATION_LOG.md; the squash commits of the formatting and renaming pull requests are listed in `.git-blame-ignore-revs` by a follow-up pull request; the imported storefront is checked against the ADR-0050 criteria, and the result is recorded in docs/testing/VERIFICATION_LOG.md before ADR-0050 is accepted; criterion 3 (performance) is recorded as pending G-040 and is checked by T0-059; any framework `experimental` option in the storefront configuration (for example Next.js `experimental.cpus` or `experimental.serverSourceMaps`), `unstable_` API in its code or `--experimental-*` runtime flag in its scripts is removed from the storefront source during the content check, before pull request (1) copies it in, or gets its own ADR under ADR-0052 before then, because ADR-0052 is Accepted (founder decision, 2026-12-18)
+  acceptance: Typecheck, lint, tests and the storefront build pass after each pull request; `node tools/lint-names.mjs` passes on `apps/storefront`; no formatter or linter other than Biome remains, and every hook and accessibility rule the previous linter enforced has a Biome rule turned on; the content check is recorded in docs/testing/VERIFICATION_LOG.md; the squash commits of the formatting and renaming pull requests are listed in `.git-blame-ignore-revs` by a follow-up pull request; the imported storefront is checked against the ADR-0050 criteria, and the result is recorded in docs/testing/VERIFICATION_LOG.md before ADR-0050 is accepted; criterion 3 (performance) is recorded as pending G-040 and is checked by T0-059; any framework `experimental` option in the storefront configuration (for example Next.js `experimental.cpus` or `experimental.serverSourceMaps`), `unstable_` API in its code or `--experimental-*` runtime flag in its scripts is removed from the storefront source during the content check, before pull request (1) copies it in, or gets its own ADR under ADR-0052 before then, because ADR-0052 is Accepted (founder decision, 2026-12-18); the content check also lists every JavaScript source file in the storefront other than a tool''s configuration file, and each is converted to TypeScript or removed before pull request (1), because ADR-0051 makes TypeScript the only product language
   verification: '`pnpm typecheck && pnpm lint && pnpm test && pnpm --filter storefront build` exit 0 on each of the three pull requests'
   requirements:
   - docs/architecture/NAMING_CONVENTIONS.md
@@ -233,7 +233,7 @@ tasks:
   kind: task
   stage: '0'
   title: Test stack (ADR-0032)
-  status: planned
+  status: done
   depends:
   - T0-010
   description: 'Test stack (ADR-0032). Split on 2026-12-19 (founder decision) so each run stays small enough to merge end to end: T0-148 builds the Testcontainers harness and the Playwright skeleton, and T0-074 the weekly mutation job. This task adds a test-support package, with its name and location recorded in TECH_STACK.md and TEST_INFRASTRUCTURE.md section 2. It adds Vitest projects for every package and app from one root config, and `unplugin-swc` as a server preset. fast-check runs the default number of runs on pull requests and ten times as many nightly, with a recorded seed. `tools/test/coverage-thresholds.mjs` is imported by every Vitest config and takes its strict-zone globs from `strictZone` in tools/lint/eslint.strict.mjs. One `pnpm test` also runs the `node --test` suites and the Python tool tests with the repository''s virtual environment (Decision 1). StrykerJS with its Vitest runner is confirmed on a fixture function under the Vitest major in use, and the result is recorded in VERIFICATION_LOG.md (Decision 6). Each package is the newest version the three-day release-age rule allows.'
@@ -522,7 +522,7 @@ tasks:
   - T0-091
   depends_note: Only the final rounding rule needs X-010 (accountant); until then the Q-004 default (half-up) applies.
   description: '`packages/domain-et`: santim money (add, subtract, allocate, VAT decomposition with the agreed rounding rule), `+251` phone normalisation, Ethiopia bounds, Ethiopian calendar helpers, East Africa Time conversion, explicit-slot helpers. Until the accountant answers (T0-076), VAT decomposition uses the documented provisional rule (half-up, MONEY_AND_ROUNDING.md)'
-  acceptance: Known-answer vectors pass; property tests for allocation and decomposition; browser-safe
+  acceptance: 'Known-answer vectors pass; property tests for allocation and decomposition; browser-safe; its Vitest project loads `@repo/test-support/setup`, and a test fails if a project that uses fast-check does not, so its nightly runs get ten times the default runs (T0-027 review, 2026-12-19)'
   verification: '`pnpm test -- domain-et` passes the known-answer vectors and the property tests'
 - id: T0-076
   kind: task
@@ -587,7 +587,7 @@ tasks:
   - T0-027
   description: '`packages/telemetry`: structured logger with PII scrubber, OpenTelemetry setup. ADR-0052 applies: the OpenTelemetry project marks its Node SDK, its instrumentation packages and its OTLP exporters as experimental (the 0.x line), while the API, the trace SDK and some exporters are stable. The setup uses only stable packages, or this task writes the ADR that ADR-0052 requires, naming each experimental package, its pinned version and the stable release it waits for (founder decision, 2026-12-18)'
   acceptance: 'Scrubber test removes planted phone, name, address, IP; every OpenTelemetry package in the production dependencies is stable, or the ADR that ADR-0052 requires for it is Accepted'
-  verification: '`pnpm test -- telemetry` passes, including the scrubber cases for planted phone, name, address and IP'
+  verification: '`pnpm test -- telemetry` passes, including the scrubber cases for planted phone, name, address and IP; `pnpm --filter telemetry ls --prod` lists no OpenTelemetry package on a 0.x version, unless the ADR that ADR-0052 requires for it is Accepted'
   requirements:
   - docs/architecture/OBSERVABILITY.md#logging-rules
   - docs/security/SECURITY_COMPLIANCE.md#6-logging-analytics-error-reports
@@ -1191,6 +1191,12 @@ tasks:
   - T0-152
   - T0-153
   - T0-154
+  - T0-156
+  - T0-157
+  - T0-158
+  - T0-159
+  - T0-160
+  - T0-161
   - T0-080
   - T0-041
   - T0-042
@@ -1246,11 +1252,11 @@ tasks:
 - id: S-001
   kind: spike
   stage: '0'
-  title: 'Server stack, two arms: NestJS with Fastify against plain Fastify, each with Zod v4 → OpenAPI 3.1 → client'
+  title: Server stack spike, NestJS on Fastify against plain Fastify
   status: planned
   depends:
   - T0-070
-  description: 'A two-arm spike that decides ADR-0004 and ADR-0005. Arm A is NestJS with `@nestjs/platform-fastify` and the nestjs-zod bridge. Arm B is plain Fastify with an explicit composition root (the fallback in ADR-0004 Consequences). Both arms build the same sample module on the same Zod v4 schemas (the spike supplies them; `packages/contracts` is created by T0-022), validate every request and response against them, and build, typecheck and run on the ADR-0045 toolchain with the ADR-0033 flags (decorator flags only in arm A) and no ADR-0052 experimental feature. (1) nestjs-zod check: on the spike date, the current NestJS major is the newest major of `@nestjs/core` on npm that `minimumReleaseAge` (pnpm-workspace.yaml) allows; arm A runs on that major with the latest stable nestjs-zod, `@nestjs/swagger` and Zod v4 that `minimumReleaseAge` (pnpm-workspace.yaml) allows (a newer nestjs-zod major than ADR-0005 names counts as a change to ADR-0005), with no peer-dependency overrides, and the spike records the date, the versions and the peer ranges and release notes as evidence. If support is not declared, only the ADR-0005 bridge fails: ADR-0004 is still judged on the other criteria, and the founder decides the bridge replacement (founder decision, 2026-12-18). (2) Relative benchmark, which needs no hosting: both arms run in containers on one reference machine whose details are recorded (CPU, memory, operating system, container runtime); the load generator runs in its own container; a fixed, seeded, synthetic dataset is reset before each run; both arms run in production configuration (`NODE_ENV=production`, the same logging and tracing) with equal, pinned CPU and memory limits, one arm at a time in alternating order; the load is the sample module''s validated order route at a fixed arrival rate, the same for both arms, set to 50% of arm B''s measured maximum throughput (founder decision, 2026-12-18), where the maximum is the highest fixed arrival rate arm B sustains with zero errors and no dropped iterations on the same limits, with a stated duration and payload; every run starts with a warm-up phase that is not measured; each arm gets 5 alternating runs, fixed before the runs start (R-PERF-003); every request must return its expected status, or the run fails; a failed run fails that arm''s benchmark, no run is repeated, and rule (4) applies. The report gives, per arm, the median and range across runs of each run''s p95 and p99, the error count, CPU time and peak memory per arm, and the limiting resource, and the load scripts and raw output stay on the spike branch. Absolute capacity and cost per request wait for the hosting choice (S-002). (3) Relative pass rule: arm A passes the benchmark if its median p95 and its median p99 are each no more than 20% above arm B''s, measured by plan (2); the 20% is the founder''s decision of 2026-12-18 (docs/testing/VERIFICATION_LOG.md, entry "founder decides the T0-070 plan"). T0-069''s absolute latency budgets apply to both arms once T0-069 lands (founder decision, 2026-12-18), measured on the reference machine by plan (2). (4) Outcome: a criterion counts against arm A only if arm B meets it. ADR-0004 and ADR-0005 stand only if arm A meets every pass criterion, the nestjs-zod check and rule (3); p95 and p99 are each judged pass, fail or inconclusive, and the worst outcome wins: if either fails, arm A fails rule (3); otherwise, if either is inconclusive, the result is inconclusive (founder decision, 2026-12-18); a nestjs-zod failure alone affects ADR-0005 only, as in (1). A percentile passes when arm A''s median is no more than 20% above arm B''s; it is inconclusive when arm A''s median is more than 20% above arm B''s by less than the larger of the two arms'' run-to-run ranges for that percentile, and it fails when the amount above 20% is that range or more (founder decisions, 2026-12-18); a run-to-run range is the highest minus the lowest run. The result is also inconclusive, and the founder decides, if both arms fail a criterion. ADR-0004 and ADR-0005 are accepted and are not edited. If the spike changes either decision, a successor ADR supersedes it (docs/adr/README.md, lifecycle step 4); if it confirms them, the spike result is recorded in docs/testing/VERIFICATION_LOG.md and they stand.'
+  description: 'A two-arm spike that decides ADR-0004 and ADR-0005. Arm A is NestJS with `@nestjs/platform-fastify` and the nestjs-zod bridge. Arm B is plain Fastify with an explicit composition root (the fallback in ADR-0004 Consequences). Both arms build the same sample module on the same Zod v4 schemas (the spike supplies them; `packages/contracts` is created by T0-022), validate every request and response against them, and build, typecheck and run on the ADR-0045 toolchain with the ADR-0033 flags (decorator flags only in arm A) and no ADR-0052 experimental feature. (1) nestjs-zod check: on the spike date, the current NestJS major is the newest major of `@nestjs/core` on npm that `minimumReleaseAge` (pnpm-workspace.yaml) allows; arm A runs on that major with the latest stable nestjs-zod, `@nestjs/swagger` and Zod v4 that `minimumReleaseAge` (pnpm-workspace.yaml) allows (a newer nestjs-zod major than ADR-0005 names counts as a change to ADR-0005), with no peer-dependency overrides, and the spike records the date, the versions and the peer ranges and release notes as evidence. If support is not declared, only the ADR-0005 bridge fails: ADR-0004 is still judged on the other criteria, and the founder decides the bridge replacement (founder decision, 2026-12-18). (2) Relative benchmark, which needs no hosting: both arms run in containers on one reference machine whose details are recorded (CPU, memory, operating system, container runtime); the load generator runs in its own container; a fixed, seeded, synthetic dataset is reset before each run; both arms run in production configuration (`NODE_ENV=production`, the same logging and tracing) with equal, pinned CPU and memory limits, one arm at a time in alternating order; the load is the sample module''s validated order route at a fixed arrival rate, the same for both arms, set to 50% of arm B''s measured maximum throughput (founder decision, 2026-12-18), where the maximum is the highest fixed arrival rate arm B sustains with zero errors and no dropped iterations on the same limits, with a stated duration and payload; every run starts with a warm-up phase that is not measured; each arm gets 5 alternating runs, fixed before the runs start (R-PERF-003); every request must return its expected status, or the run fails; a failed run fails that arm''s benchmark, no run is repeated, and rule (4) applies. The report gives, per arm, the median and range across runs of each run''s p95 and p99, the error count, CPU time and peak memory per arm, and the limiting resource, and the load scripts and raw output stay on the spike branch. Absolute capacity and cost per request wait for the hosting choice (S-002). (3) Relative pass rule: arm A passes the benchmark if its median p95 and its median p99 are each no more than 20% above arm B''s, measured by plan (2); the 20% is the founder''s decision of 2026-12-18 (docs/testing/VERIFICATION_LOG.md, entry "founder decides the T0-070 plan"). T0-069''s absolute latency budgets apply to both arms once T0-069 lands (founder decision, 2026-12-18), measured on the reference machine by plan (2). (4) Outcome: a criterion counts against arm A only if arm B meets it. ADR-0004 and ADR-0005 stand only if arm A meets every pass criterion, the nestjs-zod check and rule (3); p95 and p99 are each judged pass, fail or inconclusive, and the worst outcome wins: if either fails, arm A fails rule (3); otherwise, if either is inconclusive, the result is inconclusive (founder decision, 2026-12-18); a nestjs-zod failure alone affects ADR-0005 only, as in (1). A percentile passes when arm A''s median is no more than 20% above arm B''s; it is inconclusive when arm A''s median is more than 20% above arm B''s by less than the larger of the two arms'' run-to-run ranges for that percentile, and it fails when the amount above 20% is that range or more (founder decisions, 2026-12-18); a run-to-run range is the highest minus the lowest run. The result is also inconclusive, and the founder decides, if both arms fail a criterion. ADR-0004 and ADR-0005 are accepted and are not edited. If the spike changes either decision, a successor ADR supersedes it (docs/adr/README.md, lifecycle step 4); if it confirms them, the spike result is recorded in docs/testing/VERIFICATION_LOG.md and they stand. The report also states whether the chosen arm needs the `unplugin-swc` server preset of `@repo/test-support`. T0-027 found that Vitest 5 on Vite 8 emits decorator metadata without it (VERIFICATION_LOG.md, 2026-12-19). If the chosen arm needs no decorator metadata, or Vite alone provides it in that arm''s build, a successor ADR to ADR-0032 Decision 1 removes the preset and `@swc/core` (founder decision, 2026-12-19).'
   acceptance: 'The spike branch (not merged) holds both arms. Both arms must meet the same pass criteria: OpenAPI 3.1 is generated from the sample module without boot errors; nested schemas (order with delivery pin and money) appear as named component schemas; generated TypeScript clients type the 2xx response and the 422/409 problem union; a global error handler emits problem+json with the trace id; a request that breaks the Zod schema gets a 422 problem+json, and responses pass through the schema. Evidence on the spike branch: the generated OpenAPI file, a type test that fails if the 422/409 union is `unknown` or `any`, a recorded problem+json response with its trace id, and, from each arm''s benchmarked production-configuration build, a handler returning a response the schema rejects that gets the failure the report states, proving response validation ran in the measured build. The report records the nestjs-zod check (1), the reference machine and the benchmark results of (2), and applies the pass rule (3) and the outcome rules (4); the result decides ADR-0004 and ADR-0005 as stated in (4); `pnpm generate:openapi` itself is built in T0-022'
   verification: 'Human: the founder reviews the spike report against its pass criteria and either accepts a successor ADR or records in docs/testing/VERIFICATION_LOG.md that ADR-0004 and ADR-0005 stand'
 - id: S-002
@@ -3470,6 +3476,77 @@ tasks:
   requirements:
   - factory/DECISIONS.md
   - docs/process/ENGINEERING_WORKFLOW.md
+- id: T0-156
+  kind: task
+  stage: '0'
+  title: Hooks find the repository's Python and clear the variables git passes them
+  status: planned
+  depends:
+  - T0-027
+  description: 'From the T0-027 run of 2026-12-19 (run 3b0d94ed). `.githooks/pre-push` and `.githooks/commit-msg` look for Python only in the checkout''s `.venv`, then try a bare `python3`. A factory worktree has no `.venv`, so a push from it failed on `import yaml`. The pre-push hook also runs `pnpm test` with the variables git exports to a hook (`GIT_DIR` and its kin) and the configuration a `git -c` caller passes on (`GIT_CONFIG_PARAMETERS`, `GIT_CONFIG_COUNT` and its `GIT_CONFIG_KEY_n` and `GIT_CONFIG_VALUE_n` pairs). Tests that inherited `GIT_DIR` wrote into the shared repository: they set `core.bare=true`, overwrote its identity and moved the task branch. T0-027 made `pnpm test` clear them (tools/test/run-tests.mjs). The hooks clear them too before any check, and find Python in the order tools/factory/runtime/python.mjs uses: this checkout''s `.venv`, then the main checkout''s `.venv` (from `git rev-parse --git-common-dir`), then a `python3` or `python` that can import yaml.'
+  acceptance: 'A push from a git worktree with no `.venv` runs the checks with the main checkout''s `.venv`; with no usable Python the hook exits non-zero and prints the setup command; the checks run with none of those git variables set; each case has a test in tests/hooks/hooks.test.mjs that fails on the old hook'
+  verification: '`node --test tests/hooks/hooks.test.mjs` exits 0'
+  requirements:
+  - docs/testing/TEST_INFRASTRUCTURE.md
+- id: T0-157
+  kind: task
+  stage: '0'
+  title: A plan revision the founder asks for does not count against loopLimit
+  status: planned
+  depends:
+  - T0-151
+  description: 'From run T0-027 3b0d94ed (2026-12-19). It stopped at publish with return 4 of loopLimit 3, and two of those returns were plan revisions that carried the founder''s own answers. tools/factory/runtime/engine.mjs counts every plan revision and every return to implement. A revision the founder asks for at `founder_plan` is the founder steering the plan, not the agents failing to converge, so it no longer counts. Returns after an agent''s or a gate''s failure still count, and a deterministic stage that fails the same way twice still stops the run.'
+  acceptance: 'A run with three founder revisions followed by agent failures stops only when the agent failures alone exceed loopLimit; the factory/DECISIONS.md text on loopLimit says the same; each case has a test in tests/factory/runtime.test.mjs that fails on the old engine'
+  verification: '`node --test tests/factory/` and `pnpm factory:validate` exit 0. Human: the founder approves the factory/DECISIONS.md change by merging the pull request'
+  requirements:
+  - factory/DECISIONS.md
+- id: T0-158
+  kind: task
+  stage: '0'
+  title: Agents do not inherit git configuration or repository variables
+  status: planned
+  depends:
+  - T0-027
+  description: 'From the T0-027 run of 2026-12-19. `agentEnv` in tools/factory/runtime/harness.mjs removes credentials by name and points git at an empty global configuration. It keeps `GIT_CONFIG_PARAMETERS`, `GIT_CONFIG_COUNT` and the `GIT_CONFIG_KEY_n` and `GIT_CONFIG_VALUE_n` pairs, and `GIT_DIR`, `GIT_WORK_TREE` and `GIT_INDEX_FILE`. A runtime started under `git -c credential.helper=...`, or from a hook, would hand its agents a credential helper or another repository. The test that agents get no GitHub credential failed in just this way when it ran inside the pre-push hook. `agentEnv` drops them all.'
+  acceptance: 'With each of those variables set in the runtime''s environment, an agent''s environment has none of them, and a program the agent starts finds no credential helper; a test in tests/factory/runtime.test.mjs fails on the old agentEnv'
+  verification: '`node --test tests/factory/runtime.test.mjs` exits 0'
+  requirements:
+  - factory/DECISIONS.md
+- id: T0-159
+  kind: task
+  stage: '0'
+  title: Coverage floors hold for each file and reach strict-zone files outside src
+  status: planned
+  depends:
+  - T0-027
+  description: 'From the T0-027 build and review of 2026-12-19. The floors in tools/test/coverage-thresholds.mjs are checked over all the files a glob matches together. An untested file passes inside a package that meets its floor: `packages/test-support/src/server-preset.ts` had 0 per cent. Each file must meet its area''s floor on its own, unless a recorded reason exempts it. The root `coverage.include` also measures only `packages/*/src/**` and `apps/*/src/**`, while strict-zone globs such as `packages/db/**/*.ts` cover the whole package. A strict-zone file outside `src/` would be linted but never measured, so measurement must reach every strict-zone file. Check the Vitest coverage documentation for the per-file option before relying on it.'
+  acceptance: 'A fixture with one untested file in a package that otherwise meets its floor fails `pnpm test:coverage`; a strict-zone file outside `src/` is measured; each exemption names its reason; each case has a test under tests/test-stack/'
+  verification: '`pnpm test:coverage` and `node --test tests/test-stack/` exit 0'
+  requirements:
+  - docs/adr/0032-test-strategy-vitest-playwright-maestro-fast-check-stryker.md
+- id: T0-160
+  kind: task
+  stage: '0'
+  title: Test stack review follow-ups
+  status: planned
+  depends:
+  - T0-027
+  description: 'The nits of the three T0-027 reviews of 2026-12-19, listed in pull request #76. (1) tools/test/run-tests.mjs: a direct run through a linked path exits 0 and does nothing, because its entry check compares resolved paths; it also keeps `NODE_TEST_CONTEXT`. (2) The nightly note prints once per test file, and without `FC_SEED` each file draws its own seed; ADR-0032 Decision 5 wants one seed per run. (3) The titles in packages/test-support/src/property.test.ts start with function names, not requirement or gate ids (R-TEST-015), and some new tests act more than once (R-TEST-014). (4) packages/test-support/src/index.ts exports `defaultNumRuns`, `propertySettings` and `PropertySettings`, which nothing imports (R-DESIGN-001). (5) .github/workflows/nightly.yml has no `concurrency` group and does not say who picks up a failure; ADR-0032 Decision 5 says a failing seed becomes a permanent example test. (6) The comment at .github/workflows/ci.yml:22 still says unit tests arrive with T0-012 and T0-027. (7) docs/testing/TEST_INFRASTRUCTURE.md:3, "until that task is done", no longer refers to anything. (8) The filter test in tests/test-stack/pnpm-test.test.mjs would hang, not fail, if filtering broke, so it needs a timeout. (9) The comment in tools/test/run-tests.mjs says a filter that names nothing never passes. That holds only for a file filter: `-t <name>`, or several words of which one matches, still pass. (10) The nightly-profile test runs the whole test-support project in pull requests, so a property test there that uses the global settings would run 1000 times.'
+  acceptance: 'Each numbered item is fixed, or the pull request records why it is not; `pnpm test` passes'
+  verification: '`pnpm test`, `pnpm lint`, `pnpm knip` and `python3 -I tools/check_docs.py` exit 0'
+  requirements:
+  - docs/testing/test-quality-rules.md
+- id: T0-161
+  kind: task
+  stage: '0'
+  title: Follow-ups of ADR-0051 and ADR-0052 from the T0-070 reviews
+  status: planned
+  depends: []
+  description: 'The nits of the T0-070 acceptance pull request (#51), founder-approved on 2026-12-19. (1) ADR-0051''s title and its register row in docs/adr/README.md say tooling is in Python or JavaScript, but its item 2 also allows TypeScript run by the same Node. Align the title and the row; the title is not part of the frozen text. (2) ADR-0052''s definition of an experimental feature does not count a feature labelled alpha or beta. Its Decision is frozen, so write a Proposed ADR for the founder that amends the definition. (3) The docs-gate job in .github/workflows/ci.yml pins `python-version: "3.12"`; it uses `python-version-file: .python-version`, as workspace-gate does.'
+  acceptance: 'The ADR-0051 title and its register row name TypeScript tooling; a Proposed ADR amends ADR-0052''s definition; docs-gate reads .python-version'
+  verification: '`python3 -I tools/check_docs.py` and `python3 -I tools/check_adr_immutable.py --base origin/main` exit 0. Human: the founder accepts or rejects the Proposed ADR'
+  requirements:
+  - docs/adr/README.md
 - id: TA-034
   kind: task
   stage: 'A'

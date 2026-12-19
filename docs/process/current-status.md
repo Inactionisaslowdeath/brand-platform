@@ -3,8 +3,8 @@
 # Current status
 
 - **Stage:** 0 (see [STAGES.md](../STAGES.md)).
-- **Stage tasks by status:** planned 108, done 42, retired 12.
+- **Stage tasks by status:** planned 113, done 43, retired 12.
 - **In progress:** none.
-- **Next ready task:** T0-027 Test stack (ADR-0032).
+- **Next ready task:** S-001 Server stack spike, NestJS on Fastify against plain Fastify.
 
 Open questions: [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). Compliance gates: [COMPLIANCE_REGISTER.md](../ethiopia/COMPLIANCE_REGISTER.md).
